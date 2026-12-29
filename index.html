@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Une lumière pour commencer 2027 – Maison La Lumière</title>
+<meta name="claude:search" content="Carte de vœux 2027 animée de Maison La Lumière. On touche une ampoule éteinte pour l'allumer, puis viennent les remerciements pour 2026, un compte à rebours en petites ampoules et les vœux pour 2027. Décor bleu marine et jaune doré, avec musique.">
+<meta name="description" content="En 2026, nous avons éclairé votre quotidien. En 2027, illuminons ensemble votre avenir.">
+<meta name="theme-color" content="#020d22">
+<meta name="robots" content="noindex">
+
+<!-- ================= APERÇU WHATSAPP =================
+     WhatsApp exige des adresses complètes (https://…).
+     Adresse prévue : GitHub Pages. Si la carte est hébergée ailleurs, changez-la
+     dans les DEUX lignes ci-dessous
+     (adresse réelle du dossier, avec la barre « / » à la fin). -->
+<meta property="og:url"   content="https://katho96.github.io/maison-la-lumiere-2027/">
+<meta property="og:image" content="https://katho96.github.io/maison-la-lumiere-2027/images/couverture.jpg">
+<!-- =================================================== -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Maison La Lumière">
+<meta property="og:title" content="💡 Une petite surprise pour vous…">
+<meta property="og:description" content="Touchez l'ampoule et faites jaillir la lumière de 2027. Avec toute la gratitude de MAISON LA LUMIÈRE.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ampoule allumée et logo Maison La Lumière, vœux 2027">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/icone.png" type="image/png">
+<link rel="preload" href="images/ampoule-3d.webp" as="image">
+<link rel="preload" href="polices/montserrat-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#s1,#s5,#s6{position:static!important;opacity:1!important;visibility:visible!important}#s1{display:none!important}#s5 *,#s6 *{opacity:1!important}body{overflow:auto!important}.pages{display:block!important}.pages>*{position:static!important}</style></noscript>
+</head>
+<body>
+
+<div id="lueur" aria-hidden="true"></div>
+<canvas id="toile" aria-hidden="true"></canvas>
+
+<header>
+  <!-- LOGO ORIGINAL, sur fond blanc comme sur l'affiche. Fichier : images/logo.webp -->
+  <img id="enseigne" src="images/logo.webp" alt="Maison La Lumière, éclairez votre quotidien" width="1075" height="535">
+  <button id="son" type="button" aria-pressed="true" aria-label="Couper la musique">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="ondes" d="M15 9a4.2 4.2 0 0 1 0 6M17.4 6.4a8 8 0 0 1 0 11.2"/><path class="barre" d="m15.5 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- SCÈNE 1 : une mystérieuse surprise -->
+  <section id="s1">
+    <button id="ampoule" type="button" aria-label="Toucher l'ampoule pour découvrir votre surprise"></button>
+    <div class="invite">
+      <h1 id="bonjour">Cher client, chère cliente</h1>
+      <p id="annonce">Nous avons une petite surprise pour vous…</p>
+      <p>Et si vous commenciez cette nouvelle année en faisant jaillir la lumière ?</p>
+      <p class="geste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3ZM9.8 18.6h4.4M10.6 21h2.8"/></svg>Touchez l’ampoule pour découvrir votre surprise</p>
+    </div>
+  </section>
+
+  <!-- Les scènes suivantes. data-t="début-fin" : secondes depuis l'allumage.
+       .cible : emplacement où viennent se placer les petites ampoules. -->
+
+  <!-- SCÈNE 3 : les remerciements pour 2026 -->
+  <section id="s3" data-t="4-17.7">
+    <div class="cible" id="c3"></div>
+    <div class="pages">
+      <div data-t="4.3-8.4"><h2>Merci pour votre fidélité !</h2>
+        <p>Tout au long de l’année 2026, vous nous avez fait confiance pour éclairer vos maisons, vos entreprises et accompagner vos projets.</p></div>
+      <div data-t="8.5-11.8"><p class="grand">Chaque achat, chaque recommandation et chaque visite ont contribué à faire grandir notre maison.</p></div>
+      <div data-t="11.9-15.4"><p class="grand">Si nous avons pu éclairer votre quotidien, sachez que votre fidélité a également illuminé le nôtre.</p></div>
+      <div data-t="15.5-17.7"><p class="grand">Du fond du cœur,</p><h2 class="geant">Merci !</h2></div>
+    </div>
+    <div class="guirlande" aria-hidden="true">
+      <svg viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 2Q18 24 46 26Q97 42 148 26Q200 42 252 26Q303 42 354 26Q382 24 400 2"/></svg>
+      <img data-t="4.9-17.7" data-src="images/ampoule.webp" alt="" width="232" height="232">
+      <img data-t="8.7-17.7" data-src="images/luminaires.webp" alt="" width="232" height="232">
+      <img data-t="12.1-17.7" data-src="images/cables.webp" alt="" width="232" height="232">
+      <img data-t="14.2-17.7" data-src="images/prises.webp" alt="" width="232" height="232">
+    </div>
+  </section>
+
+  <!-- SCÈNE 4 : le passage de 2026 à 2027 -->
+  <section id="s4" data-t="17.9-26.7">
+    <div class="cible" id="c4"></div>
+    <div class="pages">
+      <div data-t="18.1-20.9"><p class="grand">En 2026, nous avons éclairé votre quotidien.</p></div>
+      <div data-t="24.3-26.7"><p class="grand">En 2027, illuminons ensemble votre avenir.</p></div>
+    </div>
+  </section>
+
+  <!-- SCÈNE 5 : les meilleurs vœux -->
+  <section id="s5" data-t="26.8-41.8">
+    <h2 class="voeux" data-t="27-41.8">Bonne et heureuse année</h2>
+    <div class="cible" id="c5"></div>
+    <div class="pages">
+      <div data-t="27.8-31.7"><p class="grand">Que cette nouvelle année illumine vos foyers de bonheur, vos chemins de réussite et vos projets de prospérité.</p></div>
+      <div data-t="31.8-35.6"><p class="grand">Que la santé, la paix, l’amour et l’abondance vous accompagnent, vous et vos proches, tout au long de cette année.</p></div>
+      <div data-t="35.7-38.4"><p class="grand">En 2027, nous continuerons à mettre notre savoir-faire et notre passion à votre service.</p></div>
+      <div data-t="38.5-41.8"><p class="grand or">Ensemble, faisons briller cette nouvelle année !</p>
+        <p>Avec toute notre gratitude,<br><b>La Direction et toute l’équipe de MAISON LA LUMIÈRE</b></p></div>
+    </div>
+  </section>
+
+  <!-- SCÈNE 6 : signature finale -->
+  <section id="s6" data-t="42-">
+    <div class="globe" id="c6"><img src="images/logo.webp" alt="" width="1075" height="535"></div>
+    <div class="signature">
+      <p class="nom">MAISON LA LUMIÈRE</p>
+      <p class="slogan"><span>Éclairez votre quotidien.</span></p>
+      <address>
+        <a href="tel:+243823246839">+243 823 246 839</a> / <a href="tel:+243999758100">+243 999 758 100</a><br>
+        Bunia, commune Mbunya, route Aéro, bâtiment OBED, référence cimetière ville, Ituri, RDC
+      </address>
+      <nav>
+        <a class="b plein" id="whatsapp" href="https://wa.me/243823246839" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.300 19Z"/><path d="M8.500 11.500h7M8.500 14h4.500M8.500 9h7"/></svg>Nous contacter sur WhatsApp</a>
+        <button class="b" id="revoir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M7 3v4.200h4.200"/></svg>Revoir l’animation</button>
+        <a class="b" id="partager" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 3.500L12 3.500l4 4M6 11.500V20h12v-8.500"/></svg>Partager les vœux</a>
+      </nav>
+      <!-- Réservé aux futures extensions (mini-jeu, récompenses…). Voir extensions/LISEZ-MOI.txt -->
+      <div id="extension" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer id="barre">
+  <span id="aide">Maintenez l’écran pour lire à votre rythme</span>
+  <button id="passer" type="button">Passer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M13 5l7 7-7 7"/></svg></button>
+  <i id="avance"></i>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/ampoule.js"></script>
+<script src="js/chiffres.js"></script>
+<script src="js/ciel.js"></script>
+<script src="js/son.js"></script>
+<script src="js/carte.js"></script>
+</body>
+</html>

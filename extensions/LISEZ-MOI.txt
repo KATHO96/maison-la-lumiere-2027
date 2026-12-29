@@ -1,0 +1,20 @@
+AJOUTER PLUS TARD UN MINI-JEU
+=============================
+1. Créez extensions/mini-jeu.js avec une fonction « demarrer » :
+
+   export function demarrer(carte) {
+     // carte.nom    : prénom reçu dans le lien (vide si absent)
+     // carte.zone   : bloc HTML vide, placé sous les boutons de la dernière scène
+     // carte.config : réglages de js/config.js
+     // carte.revoir : fonction qui relance l'animation
+     carte.zone.hidden = false;
+     carte.zone.textContent = 'Votre jeu ici';
+   }
+
+2. Dans js/config.js, écrivez : extensions: ['extensions/mini-jeu.js']
+
+Le jeu se charge seulement à la fin de la carte : il ne ralentit pas l'ouverture.
+« demarrer » est rappelée chaque fois que l'animation se termine.
+
+IMPORTANT : des récompenses réelles (bons, remises) demandent un contrôle côté
+serveur, par exemple PHP et MySQL. Un gain décidé dans le navigateur se falsifie.

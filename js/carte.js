@@ -5,6 +5,8 @@
   let W, H, dpr, qualite = 1, t = -1, tau = 0, pause = false, fini = false, avant = 0, lent = 0, images = 0;
   let px = 0, vise = 0, boite = { y: 100, h: 300, x: 0 };
 
+  corps.classList.toggle('avec-jeu', CARTE.extensions.length > 0);
+
   /* --- Prénom : ?nom=Jacques (ou ?prenom=Jacques) --- */
   const q = new URLSearchParams(location.search);
   const nom = (q.get('nom') || q.get('prenom') || '').replace(/[<>{}\\\u0000-\u001f\u202a-\u202e]/g, '').trim().slice(0, 30);

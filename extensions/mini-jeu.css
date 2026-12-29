@@ -1,0 +1,54 @@
+/* Petits jeux – Maison La Lumière */
+#jeu[hidden],#jeu [hidden]{display:none!important}
+#jeu{position:fixed;inset:0;z-index:6;overflow:auto;display:flex;padding:calc(var(--haut) + 6px) 18px calc(var(--bas) + 12px);text-align:center;background:radial-gradient(110% 70% at 50% 45%,#07306b,var(--marine) 45%,var(--nuit))}
+#jeu canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.fermer{position:fixed;z-index:2;top:var(--haut);right:14px;width:46px;height:46px;padding:11px;border-radius:50%;background:#02163699;color:#fff}
+.menu,.partie,.gain,.resultat{position:relative;margin:auto;width:min(100%,430px,68vh);display:grid;gap:12px;justify-items:center}
+.menu h2,.partie h2{padding:0 44px;font-size:clamp(32px,9.4vw,46px)}
+.consigne{font-size:16px;line-height:1.4}
+.etat{font-size:15px;color:#d6e1f5}
+.plateau{display:grid;grid-template-columns:repeat(var(--c,4),1fr);width:100%;padding:8px;border-radius:20px;background:#02132fcc;transition:opacity .4s,box-shadow .7s}
+.case{position:relative;aspect-ratio:1;padding:0;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff12}
+.case svg{display:block;width:100%;height:100%;overflow:visible}
+.case:active{background:#ffffff14}
+.fil{transform-origin:50px 50px;transition:transform .16s ease-out}
+.gaine{stroke:#3c5788;stroke-width:15}.ame{stroke:#6480b3;stroke-width:4}
+.noeud{fill:#6480b3;stroke:none}
+.on .gaine{stroke:#c97f00}.on .ame{stroke:#fff1bd}.on .noeud{fill:#fff1bd}
+.verre{fill:#12305f;stroke:#a9bde0;stroke-width:3}.filament{stroke:#a9bde0;stroke-width:2.5}.culot{stroke:#a9bde0;stroke-width:5}
+.halo{fill:#fdb801;stroke:none;opacity:0;transition:opacity .3s}
+.on .halo{opacity:.4}.on .verre{fill:#ffd55c;stroke:#fff3c9}.on .filament{stroke:#b26a00}.on .culot{stroke:#ffe9ad}
+.boitier{fill:#fff;stroke:none}.touche{fill:#e8edf6;stroke:#aab7cf;stroke-width:2}.trait{stroke:#fdb801;stroke-width:5}
+.source{cursor:default;opacity:1}
+.fini{pointer-events:none}.gagne{box-shadow:0 0 90px 24px #fdb801b0}
+.gain{gap:14px}.gain .b{width:100%}
+.bravo{font-size:clamp(44px,13vw,66px);overflow-wrap:anywhere}
+.voeu{width:100%;display:grid;gap:12px;padding:24px 20px 28px;border-radius:18px;color:var(--marine);background:radial-gradient(circle at 50% 40%,#fff 45%,#ffeab0);box-shadow:0 0 80px #fdb80190}
+.voeu p{font-size:15px}.voeu .lot{font:italic 700 clamp(28px,8vw,38px)/1.12 var(--titre)}
+.menu,.gain,.resultat{width:min(100%,430px)}
+/* Menu */
+.choix{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:6px 14px;border-radius:18px;background:#02132fcc;color:#d6e1f5;text-align:left;font-size:15px}
+.choix svg{flex:none;width:54px;height:54px}.choix strong{margin-left:auto;color:var(--or);font-size:18px}.choix b{display:block;color:#fff;font:italic 700 25px/1.15 var(--titre)}
+.choix.on{box-shadow:inset 0 0 0 2px var(--or)}.choix:active{background:#0a2a5c}
+.menu .b,.partie .b{width:100%}.menu{gap:11px}.gain{gap:12px}
+/* Points, quiz, résultat */
+.points{font:italic 700 30px/1 var(--titre);color:var(--or)}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.quiz{width:100%;display:grid;gap:12px;padding:20px 16px;border-radius:20px;background:#02132fcc}
+.question{display:grid;align-content:center;min-height:86px;font-size:20px;line-height:1.35;font-weight:700}
+.reponse{min-height:58px;font-size:16px}.reponse:disabled{opacity:1;cursor:default}.reponse.juste{background:var(--or);color:var(--marine)}.reponse.faux{background:#b3261e}
+.resultat h2{padding:0 44px;font-size:clamp(32px,9.4vw,46px)}
+.note b{display:block;font:italic 700 clamp(76px,24vw,104px)/.95 var(--titre);color:var(--or);text-shadow:0 0 38px #fdb80188}.note span{font-size:20px;font-weight:700}
+.resultat .b{width:100%}.resultat label{display:grid;gap:8px;width:100%;font-weight:700}
+.resultat input{width:100%;padding:14px;border:0;border-radius:12px;background:#fff;color:var(--marine);font:500 17px var(--texte);text-align:center;user-select:text;-webkit-user-select:text}
+.ticket{width:100%;display:grid;gap:6px;padding:20px 14px;border-radius:18px;color:var(--marine);background:radial-gradient(circle at 50% 40%,#fff 45%,#ffeab0);box-shadow:0 0 80px #fdb80190}
+.porteur{font-weight:700;overflow-wrap:anywhere}.code{font:700 clamp(19px,5.6vw,24px)/1.3 var(--texte);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.regles{font-size:14px;line-height:1.4}
+.zero{background:none!important;box-shadow:inset 0 0 0 1px #ffffff55}
+/* Mémoire et réflexes : grosses ampoules à toucher */
+.lampes{--c:2;gap:10px;padding:14px}.lampes.neuf{--c:3}
+.lampe{padding:4%;border-radius:16px;background:#0a2350;aspect-ratio:1.12}.neuf .lampe{aspect-ratio:1}
+.lampe svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lampe .halo,.lampe .verre{transition:opacity .12s,fill .12s}
+.lampe.on{background:#12336c}.lampe.on .verre{fill:var(--l,#ffd55c)}.lampe.on .halo{fill:var(--l,#fdb801);opacity:.5}
+.lampe .verre{stroke:var(--l,#a9bde0)}.lampe.rate{animation:non .35s}
+@keyframes non{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media (max-height:480px) and (orientation:landscape){.partie{width:min(100%,640px);grid-template-columns:1fr auto;column-gap:28px}.choix{min-height:60px;padding:4px 16px}.choix svg{width:46px;height:46px}.partie>*{grid-column:1}.gain .bravo{font-size:36px}.voeu{padding:14px 20px}.voeu .lot{font-size:26px}.partie h2{padding:0;font-size:32px}.plateau,.quiz{grid-area:1/2/6/3;width:calc(100vh - 40px)}#jeu{padding-block:10px}}

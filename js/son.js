@@ -21,8 +21,14 @@ window.Son = (() => {
       const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = a.muted ? 0 : .7; s.connect(g).connect(ctx.destination); s.start();
     } catch (e) { /* pas de son : la carte continue */ }
   }
+  function note(f, d = .5) {                         // note douce, pour les petits jeux
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); if (a.muted) return;
+      const t = ctx.currentTime; [[1, .22], [2, .07], [3, .02]].forEach(([k, v]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0004, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d); });
+    } catch (e) { /* jeu sans son */ }
+  }
   return {
-    precharger, clic,
+    precharger, clic, note,
     /* À appeler pendant le toucher : les téléphones n'autorisent le son qu'à ce moment. */
     demarrer(pos) { position = pos; voulu = true; if (charge) { a.currentTime = 0; } else a.src = MUET; jouer(); },
     aller(t) { if (charge && a.duration) { if (t < a.duration) { a.currentTime = t; if (voulu) jouer(); } else a.pause(); } },

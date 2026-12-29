@@ -1,20 +1,27 @@
-AJOUTER PLUS TARD UN MINI-JEU
-=============================
-1. Créez extensions/mini-jeu.js avec une fonction « demarrer » :
+LES QUATRE JEUX, LA NOTE ET LE CODE
+===================================
+Ils sont proposés à la fin de la carte et se chargent seulement à ce moment.
+  jeux/courant.js  : « Ramenez le courant » (logique)
+  jeux/memoire.js  : « Suivez la lumière » (mémoire)
+  jeux/reflexes.js : « Attrapez les lumières » (réflexes)
+  jeux/quiz.js     : « Le quiz lumière » (culture)
+Chaque jeu vaut 25 points, soit une note sur 100. La meilleure partie compte.
+Le client envoie ses points et son code ; le PDG décide qui reçoit un cadeau.
+Après la date limite, les jeux restent mais l'envoi des points disparaît.
 
-   export function demarrer(carte) {
-     // carte.nom    : prénom reçu dans le lien (vide si absent)
-     // carte.zone   : bloc HTML vide, placé sous les boutons de la dernière scène
-     // carte.config : réglages de js/config.js
-     // carte.revoir : fonction qui relance l'animation
-     carte.zone.hidden = false;
-     carte.zone.textContent = 'Votre jeu ici';
-   }
+RÉGLAGES : bloc « jeu » de js/config.js (numéro du PDG, textes,
+date limite). Avant l'envoi aux clients, mettez essai: false.
 
-2. Dans js/config.js, écrivez : extensions: ['extensions/mini-jeu.js']
+CONTRÔLE : le PDG ouvre gagnants.html, colle le message du client, puis
+note le cadeau comme remis. La liste reste sur son téléphone.
 
-Le jeu se charge seulement à la fin de la carte : il ne ralentit pas l'ouverture.
-« demarrer » est rappelée chaque fois que l'animation se termine.
+LIMITES, SANS SERVEUR
+- Un nom ou une note modifiés à la main sont repérés.
+- Un client peut rejouer sur un autre téléphone ou en navigation privée.
+- Un informaticien peut fabriquer un code : le calcul est public.
+Pour des cadeaux de valeur, il faut un serveur (PHP/MySQL).
 
-IMPORTANT : des récompenses réelles (bons, remises) demandent un contrôle côté
-serveur, par exemple PHP et MySQL. Un gain décidé dans le navigateur se falsifie.
+- Retirer tous les jeux : extensions: [] dans js/config.js
+- Changer les vœux : liste VOEUX au début de mini-jeu.js
+- Les jeux ne marchent qu'une fois la carte hébergée, pas en double-cliquant
+  sur index.html (sécurité du navigateur).

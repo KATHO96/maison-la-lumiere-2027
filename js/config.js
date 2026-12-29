@@ -10,7 +10,14 @@ window.CARTE = {
      repères : si vous les changez, les images ne tomberont plus sur les notes. */
   temps: { lumiere: 2, merci: 4, passage: 18, trois: 21, deux: 22, un: 23, annee: 24, voeux: 27, signature: 42, fin: 45 },
 
-  /* Modules chargés une fois la carte terminée. Exemple futur :
-     extensions: ['extensions/mini-jeu.js']   (voir extensions/LISEZ-MOI.txt) */
-  extensions: []
+  /* Quatre petits jeux proposés à la fin. Pour les retirer : extensions: [] */
+  extensions: ['extensions/mini-jeu.js'],
+  jeu: {
+    essai: false,                                 // true = « Code d'essai, sans valeur ». Mettre false pour les clients.
+    bouton: 'Jouer et tenter un cadeau surprise',
+    whatsapp: '243823246839',                     // numéro qui reçoit les points (le PDG)
+    invitation: 'Envoyez vos points au PDG. Il les appréciera et décidera à qui offrir un cadeau surprise.',
+    conditions: 'Un seul envoi par client. Le cadeau n’est pas automatique.',
+    fin: '2027-01-02'                             // dernier jour inclus, heure de Bunia ; ensuite les jeux restent, sans cadeau
+  }
 };

@@ -9,7 +9,7 @@ const QUESTIONS = [
   ['Peut-on toucher une prise avec les mains mouillées ?', ['Non, jamais', 'Oui, si elle est neuve', 'Oui, très vite']],
   ['Trop d’appareils sur une même multiprise, quel est le risque ?', ['Une surchauffe et un incendie', 'Une facture moins chère', 'Aucun risque']],
   ['Quel oiseau voit-on dans notre logo ?', ['La grue couronnée', 'Le perroquet', 'L’aigle']],
-  ['Où se trouve MAISON LA LUMIÈRE à Bunia ?', ['Route Aéro, bâtiment OBED', 'Au bord du lac Albert', 'À l’intérieur de l’aéroport']],
+  ['Où se trouve MAISON LA LUMIÈRE à Bunia ?', ['Bâtiment Logotetis, en face de l’ancien SOFICOM', 'Au bord du lac Albert', 'À l’intérieur de l’aéroport']],
   ['Quel est notre slogan ?', ['Éclairez votre quotidien', 'Toujours plus vite', 'Le monde en couleurs']]
 ];
 const PAR_PARTIE = 5, melanger = t => { const r = [...t]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
